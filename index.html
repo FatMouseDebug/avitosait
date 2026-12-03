@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Веб-мастер — сайты для малого бизнеса и услуг</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+  html { scroll-behavior:smooth; }
+  body { background:#0d1017; color:#e8edf4; line-height:1.6; }
+  a { text-decoration:none; color:inherit; }
+
+  /* ---------- header ---------- */
+  header {
+    position:sticky; top:0; z-index:10;
+    background:rgba(13,16,23,.88); backdrop-filter:blur(8px);
+    border-bottom:1px solid #1f2733;
+    padding:14px 6%; display:flex; justify-content:space-between; align-items:center;
+  }
+  .logo { font-size:19px; font-weight:700; letter-spacing:.3px; }
+  .logo span { color:#5aa2ff; }
+  nav a { color:#9daabb; margin-left:26px; font-size:15px; transition:.2s; }
+  nav a:hover { color:#5aa2ff; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding:110px 6% 90px; max-width:1200px; margin:auto;
+    background:
+      radial-gradient(600px 300px at 85% 10%, rgba(90,162,255,.13), transparent),
+      radial-gradient(500px 260px at 10% 90%, rgba(63,185,80,.08), transparent);
+  }
+  .kicker {
+    display:inline-block; border:1px solid #2a3648; border-radius:30px;
+    padding:6px 16px; color:#5aa2ff; font-size:14px; margin-bottom:22px;
+  }
+  .hero h1 { font-size:46px; line-height:1.18; max-width:760px; }
+  .hero h1 em { font-style:normal; color:#5aa2ff; }
+  .hero p.sub { color:#9daabb; font-size:19px; max-width:600px; margin:20px 0 36px; }
+  .btn {
+    display:inline-block; padding:14px 34px; border-radius:9px;
+    font-weight:700; font-size:16px; cursor:pointer; transition:.2s; border:none;
+  }
+  .btn-primary { background:#5aa2ff; color:#0a1420; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(90,162,255,.35); }
+  .btn-ghost { background:transparent; color:#cfe0f5; border:1.5px solid #2a3648; margin-left:12px; }
+  .btn-ghost:hover { border-color:#5aa2ff; color:#5aa2ff; }
+
+  /* ---------- benefits ---------- */
+  section { padding:74px 6%; max-width:1200px; margin:auto; }
+  .sec-label { color:#5aa2ff; font-size:14px; letter-spacing:2px; text-transform:uppercase; }
+  .sec-title { font-size:32px; margin:8px 0 40px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+  .tile {
+    background:#12161f; border:1px solid #1f2733; border-radius:14px;
+    padding:26px 24px; transition:.25s;
+  }
+  .tile:hover { border-color:#33tenor50; border-color:#33507f; transform:translateY(-4px); }
+  .tile .ico { font-size:30px; margin-bottom:12px; }
+  .tile h3 { font-size:17.5px; margin-bottom:8px; }
+  .tile p { color:#94a2b5; font-size:14.5px; }
+
+  /* ---------- how work / process ---------- */
+  .steps { counter-reset:step; }
+  .step {
+    display:flex; gap:18px; padding:18px 0;
+    border-bottom:1px dashed #212b3a;
+  }
+  .step::before {
+    counter-increment:step; content:"0" counter(step);
+    color:#5aa2ff; font-weight:800; font-size:22px; min-width:44px;
+  }
+  .step b { display:block; margin-bottom:4px; font-size:16.5px; }
+  .step span { color:#94a2b5; font-size:14.5px; }
+
+  /* ---------- portfolio placeholder ---------- */
+  .cta-panel {
+    background:linear-gradient(135deg,#14243d,#101a2c);
+    border:1px solid #233650; border-radius:18px;
+    padding:46px 40px; text-align:center;
+  }
+  .cta-panel h2 { font-size:28px; margin-bottom:12px; }
+  .cta-panel p { color:#a9b8cc; max-width:520px; margin:0 auto 30px; }
+
+  /* ---------- prices ---------- */
+  .price-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+  .price-card {
+    background:#12161f; border:1px solid #1f2733; border-radius:14px;
+    padding:30px 26px; position:relative;
+  }
+  .price-card.hlt { border-color:#5aa2ff; }
+  .tag {
+    position:absolute; top:-11px; left:24px; background:#5aa2ff; color:#0a1420;
+    font-size:12px; font-weight:800; padding:4px 12px; border-radius:20px;
+  }
+  .price-card h3 { font-size:19px; margin-bottom:6px; }
+  .price-num { font-size:30px; font-weight:800; color:#fff; margin:10px 0 14px; }
+  .price-num small { font-size:14px; color:#77complex89; color:#77879d; font-weight:400; }
+  .price-card ul { list-style:none; color:#94a2b5; font-size:14.5px; }
+  .price-card li { padding:5px 0 5px 22px; position:relative; }
+  .price-card li::before { content:"✓"; position:absolute; left:0; color:#3fb950; }
+
+  /* ---------- contact form ---------- */
+  form {
+    background:#12161f; border:1px solid #1f2733; border-radius:16px;
+    padding:38px; max-width:560px; margin:auto;
+  }
+  label { display:block; font-size:13.5px; font-weight:600; color:#aab8ca; margin:16px 0 6px; }
+  input, textarea {
+    width:100%; padding:12px 14px; border-radius:9px;
+    border:1.5px solid #232d3d; background:#0d1017; color:#e8edf4;
+    font-size:15px; outline:none; transition:.2s;
+  }
+  input:focus, textarea:focus { border-color:#5aa2ff; }
+  ::placeholder { color:#5a6879; }
+  .center { text-align:center; }
+
+  footer {
+    border-top:1px solid #1f2733; color:#78879c; font-size:14px;
+    text-align:center; padding:34px 20px; margin-top:70px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">сайты<span>.про</span></div>
+  <nav>
+    <a href="#preim">Что даёт сайт</a>
+    <a href="#how">Как работаю</a>
+    <a href="#demo">Пример</a>
+    <a href="#ceny">Цены</a>
+    <a href="#kontakt">Связаться</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="kicker">веб-разработка для исполнителей услуг</div>
+  <h1>Сделаю сайт, который <em>приводит клиентов</em> — пока вы заняты работой</h1>
+  <p class="sub">Сайты под мастерские, автосервисы, ремонты, beauty-сферу и любой
+     малый бизнес. Готовая страница за 5–7 дней, от 12 000 ₽.</p>
+  <a class="btn btn-primary" href="#kontakt">Обсудить задачу</a>
+  <a class="btn btn-ghost" href="#demo">Живой пример сайта</a>
+</div>
+
+<section id="preim">
+  <div class="sec-label">зачем это нужно</div>
+  <div class="sec-title">Клиенты гуглят вас — а находят конкурентов</div>
+  <div class="grid">
+    <div class="tile"><div class="ico">🔍</div><h3>Вас находят без Авито</h3>
+      <p>Сайт попадает в поиск и работает как витрина 24/7 — заявки идут даже когда вы на объекте.</p></div>
+    <div class="tile"><div class="ico">🤝</div><h3>Больше доверия</h3>
+      <p>Галерея работ, отзывы и цены в одном месте снимают вопросы до первого сообщения.</p></div>
+    <div class="tile"><div class="ico">📩</div><h3>Заявки напрямую вам</h3>
+      <p>Форма на сайте шлёт заказы сразу в телеграм или на почту — без комиссий площадок.</p></div>
+    <div class="tile"><div class="ico">📱</div><h3>Красиво с телефона</h3>
+      <p>Большинство клиентов заходят со смартфона — сайт выглядит аккуратно на любом экране.</p></div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:20px;">
+  <div class="sec-label">процесс</div>
+  <div class="sec-title">От разговора до готового сайта — неделя</div>
+  <div class="steps">
+    <div class="step"><div><b>Созвон или переписка на 15 минут</b><span>Уточняю, что вы делаете, кто ваши клиенты и что важно показать.</span></div></div>
+    <div class="step"><div><b>Пишу тексты и собираю структуру</b><span>Сам формулирую оффер — от вас нужны только фото работ и список услуг.</span></div></div>
+    <div class="step"><div><b>Делаю дизайн и вёрстку</b><span>Современный адаптивный лендинг. Показываю черновик и правлю по вашим замечаниям.</span></div></div>
+    <div class="step"><div><b>Публикую и подключаю домен</b><span>Например stroymaster.ru. Дальше сайт просто работает.</span></div></div>
+  </div>
+</section>
+
+<section id="demo" style="padding-top:20px;">
+  <div class="sec-label">наглядно</div>
+  <div class="sec-title">Живой пример лендинга</div>
+  <div class="cta-panel">
+    <h2>Демо-сайт «СтройМастер» — ремонт под ключ</h2>
+    <p>Тарифы, галерея объектов, отзывы и форма заявки — так будет выглядеть
+       страница вашего бизнеса. Открывается прямо сейчас:</p>
+    <a class="btn btn-primary" href="stroymaster.html">Открыть пример →</a>
+  </div>
+</section>
+
+<section id="ceny" style="padding-top:20px;">
+  <div class="sec-label">прайс</div>
+  <div class="sec-title">Честные цены без сюрпризов</div>
+  <div class="price-grid">
+    <div class="price-card">
+      <h3>Лендинг</h3>
+      <div class="price-num">от 12 000 ₽</div>
+      <ul>
+        <li>одностраничный сайт-витрина</li>
+        <li>тексты пишу сам</li>
+        <li>адаптив под телефон</li>
+        <li>форма заявки в мессенджер</li>
+        <li>готово за 5–7 дней</li>
+      </ul>
+    </div>
+    <div class="price-card hlt">
+      <div class="tag">Популярный</div>
+      <h3>Лендинг + портфолио</h3>
+      <div class="price-num">от 18 000 ₽</div>
+      <ul>
+        <li>всё из тарифа слева</li>
+        <li>галерея выполненных работ</li>
+        <li>блок отзывов клиентов</li>
+        <li>подключение своего домена</li>
+        <li>месяц бесплатных правок</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <h3>Многостраничник</h3>
+      <div class="price-num">от 25 000 ₽</div>
+      <ul>
+        <li>несколько разделов услуг</li>
+        <li>SEO-база под поиск</li>
+        <li>карта, калькулятор цен</li>
+        <li>интеграция с CRM по запросу</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <form onsubmit="event.preventDefault(); alert('Заявка отправлена! (демо)');">
+    <h2 class="center" style="margin-bottom:4px;">Напишите мне</h2>
+    <p class="center" style="color:#94a2b5;font-size:14px;">Ответ в течение пары часов, обсуждение бесплатное</p>
+    <label>Имя</label><input type="text" placeholder="Как к вам обращаться" required>
+    <label>Telegram или телефон</label><input type="text" placeholder="@username / +7 ..." required>
+    <label>Чем занимаетесь</label><textarea rows="3" placeholder="Например: автосервис в Казани, нужен прайс и запись онлайн"></textarea>
+    <button class="btn btn-primary btn-full" style="width:100%;margin-top:24px;">Отправить заявку</button>
+  </form>
+</section>
+
+<footer>
+  сайты.про · создание сайтов для малого бизнеса<br>
+  telegram: @yourname · почта: you@example.ru
+</footer>
+
+</body>
+</html>
